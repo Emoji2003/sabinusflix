@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SabinusFlix — Nigeria's King of Comedy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #04080f;
+    --surface: #0a1220;
+    --surface2: #0f1a2e;
+    --blue: #2979FF;
+    --blue-light: #5B9BFF;
+    --blue-glow: rgba(41,121,255,0.25);
+    --white: #ffffff;
+    --muted: #8899aa;
+    --border: rgba(41,121,255,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: var(--blue);
+    color: #fff; text-align: center;
+    padding: 0.45rem 5%;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.04em; position: relative; z-index: 200;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 28px; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5%;
+    background: linear-gradient(to bottom, rgba(4,8,15,0.98), transparent);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .logo span {
+    color: var(--blue);
+    text-shadow: 0 0 20px var(--blue-glow);
+  }
+  .nav-watch {
+    background: var(--blue); color: #fff;
+    padding: 0.55rem 1.4rem; border-radius: 4px;
+    font-weight: 700; font-size: 0.82rem;
+    text-decoration: none; transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-watch:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 5rem;
+    position: relative; overflow: hidden;
+    gap: 2rem;
+  }
+
+  /* animated blue beam background */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(41,121,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 20% 50%, rgba(41,121,255,0.05) 0%, transparent 60%),
+      linear-gradient(180deg, #04080f 0%, #060d1a 50%, #04080f 100%);
+    pointer-events: none;
+  }
+
+  /* scanline texture */
+  #hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(41,121,255,0.015) 2px, rgba(41,121,255,0.015) 4px);
+    pointer-events: none;
+  }
+
+  .hero-left { position: relative; z-index: 2; }
+
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(41,121,255,0.15);
+    border: 1px solid rgba(41,121,255,0.4);
+    color: var(--blue-light);
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-light);
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 11vw, 9rem);
+    line-height: 0.88;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  .hero-title .line1 { color: var(--white); display: block; }
+  .hero-title .line2 {
+    color: var(--blue);
+    display: block;
+    text-shadow: 0 0 40px rgba(41,121,255,0.5), 0 0 80px rgba(41,121,255,0.2);
+  }
+
+  .hero-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--blue);
+  }
+
+  .hero-sub {
+    font-size: 0.88rem; color: var(--muted);
+    line-height: 1.7; margin-bottom: 2rem;
+    max-width: 430px;
+    padding-left: 1rem;
+  }
+
+  .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 5px;
+    font-weight: 700; font-size: 0.88rem;
+    text-decoration: none; transition: all 0.25s;
+    display: flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(41,121,255,0.4);
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(41,121,255,0.5); }
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 0.88rem 1.8rem; border-radius: 5px;
+    font-weight: 600; font-size: 0.88rem;
+    text-decoration: none; transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  .hero-stats { display: flex; gap: 2.5rem; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--blue-light);
+    line-height: 1; letter-spacing: 0.03em;
+  }
+  .stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+
+  /* Hero right - photo */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: flex-end;
+    height: 80vh;
+  }
+
+  .photo-frame {
+    position: relative;
+    height: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  /* glowing blue ring behind him */
+  .photo-glow {
+    position: absolute;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(41,121,255,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+  }
+
+  .hero-photo {
+    height: 100%;
+    max-height: 620px;
+    object-fit: contain;
+    object-position: bottom center;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 0 30px rgba(41,121,255,0.3));
+  }
+
+  /* blue arc lines decoration */
+  .arc {
+    position: absolute;
+    border: 1px solid rgba(41,121,255,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .arc1 { width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .arc2 { width: 520px; height: 520px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .arc3 { width: 620px; height: 620px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  /* floating emoji */
+  .floater {
+    position: absolute; font-size: 1.8rem;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none; z-index: 3;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--blue);
+    padding: 0.8rem 0;
+  }
+  .marquee {
+    display: flex; gap: 3rem;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.85);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item::after { content: '✦'; color: rgba(255,255,255,0.4); }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+
+  .eyebrow {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; color: var(--blue-light);
+    text-transform: uppercase; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--blue); }
+
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.04em; margin-bottom: 2rem;
+    line-height: 1;
+  }
+  .sec-title span { color: var(--blue); }
+
+  /* VIDEO */
+  #featured { background: var(--surface); }
+  .video-container {
+    max-width: 860px;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 60px rgba(41,121,255,0.15), 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .video-container iframe { width: 100%; aspect-ratio: 16/9; display: block; border: none; }
+
+  /* CONTENT CARDS */
+  #content { background: var(--bg); }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem; margin-top: 2.5rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    transition: all 0.3s;
+    text-decoration: none; display: block;
+  }
+  .card:hover {
+    border-color: var(--blue);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(41,121,255,0.2);
+  }
+  .card-thumb {
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative;
+    overflow: hidden;
+  }
+  .card-thumb::after {
+    content: '▶';
+    position: absolute; inset: 0;
+    background: rgba(41,121,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #fff;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .card:hover .card-thumb::after { opacity: 1; }
+  .card-body { padding: 1rem; }
+  .card-cat {
+    font-size: 0.63rem; font-weight: 700;
+    color: var(--blue-light); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .card-name { font-size: 0.88rem; font-weight: 600; color: var(--white); line-height: 1.35; }
+  .card-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-photo-wrap { position: relative; }
+  .about-photo-wrap::before {
+    content: '';
+    position: absolute; inset: 20px -20px -20px 20px;
+    border: 1px solid rgba(41,121,255,0.3);
+    border-radius: 12px;
+  }
+  .about-photo {
+    width: 100%; border-radius: 10px; display: block;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative; z-index: 1;
+  }
+  .quote-badge {
+    position: absolute; bottom: -1rem; right: -1rem; z-index: 2;
+    background: var(--blue);
+    color: #fff; padding: 1rem 1.2rem;
+    border-radius: 8px; font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.05em;
+    box-shadow: 0 8px 25px rgba(41,121,255,0.4);
+    max-width: 160px; line-height: 1.3; text-align: center;
+  }
+  .about-text p {
+    color: var(--muted); line-height: 1.8;
+    margin-bottom: 1rem; font-size: 0.9rem;
+  }
+  .about-text p strong { color: var(--white); }
+  .about-text p em { color: var(--blue-light); font-style: italic; }
+
+  /* SOCIALS */
+  #socials { background: var(--bg); }
+  .socials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 2.5rem;
+  }
+  .social-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.8rem 1.5rem;
+    text-decoration: none; transition: all 0.25s;
+    display: flex; align-items: center; gap: 1.2rem;
+  }
+  .social-card:hover {
+    border-color: var(--blue);
+    background: var(--surface2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(41,121,255,0.15);
+  }
+  .s-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .s-platform { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .s-handle { font-size: 1rem; font-weight: 700; color: var(--white); }
+  .s-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* CTA */
+  #cta {
+    background: var(--surface);
+    text-align: center; padding: 8rem 5%;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(41,121,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    letter-spacing: 0.03em; line-height: 0.9;
+    margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .cta-title span { color: var(--blue); text-shadow: 0 0 40px rgba(41,121,255,0.4); }
+  .cta-sub { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* FOOTER */
+  footer {
+    background: #020508;
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--white); letter-spacing: 0.06em; }
+  .footer-logo span { color: var(--blue); }
+  .footer-disc { font-size: 0.68rem; color: #333; max-width: 420px; line-height: 1.5; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    html, body { overflow-x: hidden; }
+    #hero { grid-template-columns: 1fr; padding-top: 5rem; min-height: auto; padding-bottom: 3rem; }
+    .hero-right { height: 55vw; max-height: 340px; }
+    .arc1,.arc2,.arc3 { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .socials-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .cards { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .hero-title { font-size: clamp(4rem, 18vw, 6rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">⚠️ FAN-MADE CONCEPT — For portfolio/demo purposes only. Not affiliated with or endorsed by Sabinus (Mr Funny). All rights belong to their respective owners.</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sabinus<span>Flix</span></div>
+  <a href="https://youtube.com/@ogasabinus" class="nav-watch" target="_blank">▶ Watch Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="live-badge"><span class="live-dot"></span> Now Streaming</div>
+    <h1 class="hero-title">
+      <span class="line1">SABINUS</span>
+      <span class="line2">FLIX</span>
+    </h1>
+    <p class="hero-quote">"Thank God" 😂</p>
+    <p class="hero-sub">Welcome to my world of laughter — sit back, relax, and enjoy yourself... LOL. Nigeria's funniest man, all in one place.</p>
+    <div class="hero-btns">
+      <a href="https://youtube.com/@ogasabinus" class="btn-primary" target="_blank">▶ Watch on YouTube</a>
+      <a href="#content" class="btn-ghost">🎭 Browse Content</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10M+</div>
+        <div class="stat-label">Subscribers</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Laughs Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">#1</div>
+        <div class="stat-label">Nigerian Comedian</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="arc arc1"></div>
+      <div class="arc arc2"></div>
+      <div class="arc arc3"></div>
+      <div class="photo-glow"></div>
+      <div class="floater" style="top:10%;right:5%;animation-delay:0s">😂</div>
+      <div class="floater" style="top:30%;left:0%;animation-delay:1s">🤣</div>
+      <div class="floater" style="bottom:20%;right:0%;animation-delay:2s">💀</div>
+      <img src="sabinus2.jpg" class="hero-photo" alt="Sabinus Mr Funny"
+        onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <div class="marquee-item">SABINUS</div>
+    <div class="marquee-item">MR FUNNY</div>
+    <div class="marquee-item">THANK GOD</div>
+    <div class="marquee-item">MUMUSKIT</div>
+    <div class="marquee-item">NIGERIA'S FINEST</div>
+    <div class="marquee-item">OGA SABINUS</div>
+    <div class="marquee-item">COMEDY KING</div>
+    <div class="marquee-item">SABINUS</div>
+    <div class="marquee-item">MR FUNNY</div>
+    <div class="marquee-item">THANK GOD</div>
+    <div class="marquee-item">MUMUSKIT</div>
+    <div class="marquee-item">NIGERIA'S FINEST</div>
+    <div class="marquee-item">OGA SABINUS</div>
+    <div class="marquee-item">COMEDY KING</div>
+  </div>
+</div>
+
+<!-- FEATURED VIDEO -->
+<section id="featured">
+  <div class="reveal">
+    <div class="eyebrow">Featured</div>
+    <h2 class="sec-title">Latest <span>Drop</span></h2>
+  </div>
+  <div class="video-container reveal">
+    <iframe src="https://www.youtube.com/embed/ugw55d-Mocg" title="Sabinus Latest Video" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section id="content">
+  <div class="reveal">
+    <div class="eyebrow">Content Library</div>
+    <h2 class="sec-title">Pick Your <span>Vibe</span> 😂</h2>
+  </div>
+  <div class="cards">
+    <a href="https://youtube.com/@ogasabinus" class="card reveal" target="_blank">
+      <div class="card-thumb">😂</div>
+      <div class="card-body">
+        <div class="card-cat">Comedy Skits</div>
+        <div class="card-name">Sabinus at His Best — The Full Collection</div>
+        <div class="card-meta">YouTube · Millions of views</div>
+      </div>
+    </a>
+    <a href="https://www.facebook.com/mumuskit" class="card reveal" target="_blank">
+      <div class="card-thumb">🤣</div>
+      <div class="card-body">
+        <div class="card-cat">Facebook Exclusives</div>
+        <div class="card-name">MumuSkit — Where The Magic Happens</div>
+        <div class="card-meta">Facebook · Daily uploads</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/mrfunny1_" class="card reveal" target="_blank">
+      <div class="card-thumb">🔥</div>
+      <div class="card-body">
+        <div class="card-cat">Instagram Reels</div>
+        <div class="card-name">Short, Deadly Funny — Reels That Break the Internet</div>
+        <div class="card-meta">Instagram · @mrfunny1_</div>
+      </div>
+    </a>
+    <a href="https://youtube.com/@ogasabinus" class="card reveal" target="_blank">
+      <div class="card-thumb">🎭</div>
+      <div class="card-body">
+        <div class="card-cat">Fan Favorites</div>
+        <div class="card-name">The Classics Every Nigerian Knows By Heart</div>
+        <div class="card-meta">YouTube · Full playlist</div>
+      </div>
+    </a>
+    <a href="https://youtube.com/@ogasabinus" class="card reveal" target="_blank">
+      <div class="card-thumb">💀</div>
+      <div class="card-body">
+        <div class="card-cat">Viral Moments</div>
+        <div class="card-name">When Sabinus Broke The Entire Internet</div>
+        <div class="card-meta">YouTube · Watch now</div>
+      </div>
+    </a>
+    <a href="https://youtube.com/@ogasabinus" class="card reveal" target="_blank">
+      <div class="card-thumb">⚡</div>
+      <div class="card-body">
+        <div class="card-cat">New Release</div>
+        <div class="card-name">Fresh Drop — Just Uploaded This Week</div>
+        <div class="card-meta">YouTube · Don't miss it</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <img src="sabinus1.jpg" class="about-photo" alt="Sabinus"
+        onerror="this.style.background='linear-gradient(135deg,#0a1220,#0f1a2e)';this.style.minHeight='420px';this.style.display='block'">
+      <div class="quote-badge">Nigeria's Comedy King 🇳🇬</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About The Legend</div>
+      <h2 class="sec-title">Meet <span>Mr Funny</span></h2>
+      <p><strong>Chukwuemeka Emmanuel</strong>, known worldwide as <strong>Sabinus</strong> or <strong>Mr Funny</strong>, is Nigeria's most beloved comedian and content creator.</p>
+      <p>His signature catchphrase <strong>"Thank God"</strong> and his unique ability to find humor in everyday Nigerian life has earned him millions of fans across every platform — from YouTube to Facebook to Instagram.</p>
+      <p>Under his <strong>MumuSkit</strong> brand, Sabinus consistently delivers content that makes all of Nigeria stop, laugh, and share.</p>
+      <p><em>"Welcome to my world of laughter — sit back, relax, and enjoy yourself... LOL" 😂</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section id="socials">
+  <div class="reveal">
+    <div class="eyebrow">Follow The King</div>
+    <h2 class="sec-title">Find Him <span>Everywhere</span></h2>
+  </div>
+  <div class="socials-grid">
+    <a href="https://youtube.com/@ogasabinus" class="social-card reveal" target="_blank">
+      <div class="s-icon" style="background:rgba(255,0,0,0.12);color:#ff4444">▶</div>
+      <div>
+        <div class="s-platform">YouTube</div>
+        <div class="s-handle">@ogasabinus</div>
+        <div class="s-desc">10M+ subscribers · Daily uploads</div>
+      </div>
+    </a>
+    <a href="https://www.facebook.com/mumuskit" class="social-card reveal" target="_blank">
+      <div class="s-icon" style="background:rgba(24,119,242,0.12);color:#1877f2">f</div>
+      <div>
+        <div class="s-platform">Facebook</div>
+        <div class="s-handle">MumuSkit</div>
+        <div class="s-desc">Millions of followers · Exclusive skits</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/mrfunny1_" class="social-card reveal" target="_blank">
+      <div class="s-icon" style="background:rgba(225,48,108,0.12);color:#e1306c">ig</div>
+      <div>
+        <div class="s-platform">Instagram</div>
+        <div class="s-handle">@mrfunny1_</div>
+        <div class="s-desc">Reels · Behind the scenes · Daily</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title">Stop Scrolling.<br><span>Start Laughing.</span></h2>
+  <p class="cta-sub">Nigeria's best comedy content is one click away. Completely free.</p>
+  <div class="cta-btns">
+    <a href="https://youtube.com/@ogasabinus" class="btn-primary" target="_blank">▶ Subscribe on YouTube</a>
+    <a href="https://www.facebook.com/mumuskit" class="btn-ghost" target="_blank">👍 Follow MumuSkit</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sabinus<span>Flix</span></div>
+  <div class="footer-disc">⚠️ Fan-made concept website for portfolio/demo purposes only. Not affiliated with or endorsed by Sabinus (Mr Funny / Chukwuemeka Emmanuel). All content rights belong to their respective owners.</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
